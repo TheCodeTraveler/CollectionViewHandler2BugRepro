@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:viewModels="clr-namespace:CollectionViewHandler2BugRepro.ViewModels"
+             x:Class="CollectionViewHandler2BugRepro.MainPage">
+
+    <CollectionView HeightRequest="850" ItemsSource="{Binding ItemSource}">
+            
+        <CollectionView.ItemsLayout>
+            <GridItemsLayout Orientation="Vertical"
+                             Span="1"
+                             SnapPointsAlignment="Center"
+                             SnapPointsType="MandatorySingle" />
+        </CollectionView.ItemsLayout>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="viewModels:MediaElementDataSource">
+                <Border
+                    x:Name="CollectionViewBorder"
+                    BackgroundColor="Black"
+                    Padding="5">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="4" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6" HeightRequest="250">
+                        <toolkit:MediaElement
+                            AndroidViewType="SurfaceView"
+                            HeightRequest="200"
+                            x:Name="MediaElement"
+                            ShouldAutoPlay="True"
+                            ShouldShowPlaybackControls="True"
+                            Source="{Binding Source, Mode=OneTime}" />
+                        <Label TextColor="White"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"
+                               FontAttributes="Bold"
+                               FontSize="18"
+                               Text="{Binding Name, Mode=OneTime}"/>
+                    </VerticalStackLayout>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+            
+    </CollectionView>
+
+</ContentPage>

@@ -1,0 +1,1 @@
+-v --force --timestamp=none --sign - --entitlements /Users/brandon/GitHub/CollectionViewHandler2BugRepro/CollectionViewHandler2BugRepro/obj/Debug/net9.0-ios/iossimulator-arm64/Entitlements.xcent /Users/brandon/GitHub/CollectionViewHandler2BugRepro/CollectionViewHandler2BugRepro/bin/Debug/net9.0-ios/iossimulator-arm64/CollectionViewHandler2BugRepro.app
